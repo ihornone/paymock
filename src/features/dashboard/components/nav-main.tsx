@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import type { TablerIcon } from '@tabler/icons-react';
+import { usePreferences } from '@/shared/config/preferences';
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -16,16 +16,18 @@ import {
 export interface NavMainItem {
   title: string;
   url: string;
-  icon?: React.ComponentType<{ className?: string }> | TablerIcon;
+  icon?: React.ComponentType<{ className?: string }>;
   isActive?: boolean;
   badge?: string | number | null;
   separated?: boolean;
 }
 
 export function NavMain({ items }: { items: NavMainItem[] }) {
+  const { t } = usePreferences();
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Панель керування</SidebarGroupLabel>
+      <SidebarGroupLabel>{t.dashboard}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <React.Fragment key={item.title}>

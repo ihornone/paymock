@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { guardAdminMutation, guardAdminRead } from '@/server/auth/admin-guard';
 import { recordAudit } from '@/server/db/audit.repository';
 import {
@@ -31,14 +32,13 @@ export async function POST(req: NextRequest) {
 
   const { actor, ip, userAgent } = guard.context;
 
-  let name = 'default';
-  try {
-    const body = await req.json();
-    if (body && typeof body.name === 'string' && body.name.trim()) {
-      name = body.name.trim().slice(0, 64);
-    }
-  } catch {
-  }
+  const tokenBodySchema = z.object({
+    name: z.string().trim().min(1).max(64).optional().default('default'),
+  });
+
+  const rawBody = await req.json().catch(() => ({}));
+  const parsed = tokenBodySchema.safeParse(rawBody && typeof rawBody === 'object' ? rawBody : {});
+  const name = parsed.success ? parsed.data.name : 'default';
 
   const created = await createPersonalAccessToken(actor.userId, name);
 

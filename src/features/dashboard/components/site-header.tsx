@@ -4,6 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Separator } from '@/shared/components/ui/separator';
 import { SidebarTrigger } from '@/shared/components/ui/sidebar';
+import { usePreferences } from '@/shared/config/preferences';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,6 +21,8 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ pageTitle, projectName, breadcrumb }: SiteHeaderProps) {
+  const { t } = usePreferences();
+
   return (
     <header className="group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 flex h-14 shrink-0 items-center justify-between border-b border-border/60 bg-background/95 px-4 backdrop-blur transition-[width,height] ease-linear lg:px-6">
       <div className="flex items-center gap-2">
@@ -36,7 +39,7 @@ export function SiteHeader({ pageTitle, projectName, breadcrumb }: SiteHeaderPro
               <BreadcrumbItem className="hidden sm:inline-flex">
                 <BreadcrumbLink asChild>
                   <Link href="/" className="text-muted-foreground hover:text-foreground">
-                    Панель керування
+                    {t.dashboard}
                   </Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>

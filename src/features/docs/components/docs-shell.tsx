@@ -2,12 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import {
-  IconChevronRight,
-  IconChevronLeft,
-  IconInfoCircle,
-  IconKey,
-} from '@tabler/icons-react';
+import { ChevronLeft, ChevronRight, Info, KeyRound } from 'lucide-react';
 import type { DocArticle } from '@/features/docs/articles';
 import {
   Breadcrumb,
@@ -86,7 +81,7 @@ export function DocsShell({
         <div className="max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-10 space-y-8">
           {!isAuthenticated && (
             <aside className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
-              <IconInfoCircle className="size-5 shrink-0 text-amber-400" />
+              <Info className="size-5 shrink-0 text-amber-400" />
               <p className="flex-1 text-foreground/90 leading-relaxed">
                 Ви переглядаєте документацію без авторизації — увесь контент відкритий.
                 Щоб працювати з API, створіть персональний токен акаунта (
@@ -103,7 +98,7 @@ export function DocsShell({
                 href="/profile"
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
-                <IconKey className="size-3.5" />
+                <KeyRound className="size-3.5" />
                 <span>Отримати токен</span>
               </Link>
             </aside>
@@ -119,7 +114,7 @@ export function DocsShell({
                   className="group flex flex-col gap-1 p-4 rounded-xl border border-border/60 bg-card hover:border-primary/50 hover:bg-card/80 transition-all text-left shadow-xs"
                 >
                   <div className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary transition-colors">
-                    <IconChevronLeft className="size-3.5" />
+                    <ChevronLeft className="size-3.5" />
                     <span>Попередня стаття</span>
                   </div>
                   <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
@@ -137,7 +132,7 @@ export function DocsShell({
                 >
                   <div className="flex items-center justify-end gap-1 text-xs text-muted-foreground group-hover:text-primary transition-colors">
                     <span>Наступна стаття</span>
-                    <IconChevronRight className="size-3.5" />
+                    <ChevronRight className="size-3.5" />
                   </div>
                   <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
                     {nextArticle.title}

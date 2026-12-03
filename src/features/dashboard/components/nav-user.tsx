@@ -3,7 +3,8 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { UserButton } from '@clerk/nextjs';
-import { IconKey } from '@tabler/icons-react';
+import { KeyRound } from 'lucide-react';
+import { usePreferences } from '@/shared/config/preferences';
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -20,16 +21,10 @@ export interface NavUserProps {
 }
 
 export function NavUser({ user, isAuthenticated = true }: NavUserProps) {
+  const { t } = usePreferences();
+
   if (!isAuthenticated) {
-    return (
-      <SidebarMenu>
-        <SidebarMenuItem>
-          <div className="px-2 py-1.5 text-xs text-muted-foreground">
-            Гість
-          </div>
-        </SidebarMenuItem>
-      </SidebarMenu>
-    );
+    return null;
   }
 
   return (
@@ -51,7 +46,7 @@ export function NavUser({ user, isAuthenticated = true }: NavUserProps) {
               />
               <div className="grid flex-1 text-left text-xs leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate font-medium text-foreground">
-                  {user?.name || user?.email || 'Мерчант'}
+                  {user?.name || user?.email || t.merchantFallback}
                 </span>
                 <span className="truncate text-[10px] text-muted-foreground">
                   {user?.email || ''}
@@ -61,10 +56,10 @@ export function NavUser({ user, isAuthenticated = true }: NavUserProps) {
 
             <Link
               href="/profile"
-              title="Профіль та API токени"
+              title={t.profileTooltip}
               className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-background/80 transition-colors shrink-0 group-data-[collapsible=icon]:hidden"
             >
-              <IconKey className="size-4" />
+              <KeyRound className="size-4" />
             </Link>
           </div>
         </SidebarMenuButton>

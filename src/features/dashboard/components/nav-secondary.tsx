@@ -2,7 +2,8 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { IconExternalLink, type TablerIcon } from '@tabler/icons-react';
+import { ExternalLink } from 'lucide-react';
+import { SidebarPreferences } from '@/shared/components/sidebar-preferences';
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -15,7 +16,7 @@ import { cn } from '@/shared/utils/cn';
 export interface SecondaryItem {
   title: string;
   url: string;
-  icon: React.ComponentType<{ className?: string }> | TablerIcon;
+  icon: React.ComponentType<{ className?: string }>;
   external?: boolean;
   isActive?: boolean;
 }
@@ -33,6 +34,7 @@ export function NavSecondary({
 
   return (
     <SidebarGroup className={cn("mt-auto", className)} {...props}>
+      <SidebarPreferences />
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => (
@@ -46,7 +48,7 @@ export function NavSecondary({
                   <a href={item.url} target="_blank" rel="noreferrer">
                     <item.icon className="size-4 shrink-0" />
                     <span>{item.title}</span>
-                    <IconExternalLink className="ml-auto size-3 opacity-60" />
+                    <ExternalLink className="ml-auto size-3 opacity-60" />
                   </a>
                 ) : (
                   <Link href={item.url}>

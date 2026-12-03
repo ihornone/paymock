@@ -10,6 +10,7 @@ import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter, Dia
 import { Input } from '@/shared/components/ui/input';
 import { SecretField } from '@/shared/components/ui/secret-field';
 import { AppShellFrame } from '@/shared/components/app-shell-frame';
+import { usePreferences } from '@/shared/config/preferences';
 import { AppSidebar } from './app-sidebar';
 import { useDashboard } from './dashboard-context';
 
@@ -20,6 +21,7 @@ interface DashboardShellProps {
 
 export function DashboardShell({ children, pageTitle }: DashboardShellProps) {
   const pathname = usePathname();
+  const { t } = usePreferences();
   const {
     isCreateOpen,
     setIsCreateOpen,
@@ -58,7 +60,15 @@ export function DashboardShell({ children, pageTitle }: DashboardShellProps) {
     <>
       <AppShellFrame
         sidebar={<AppSidebar variant="inset" />}
-        pageTitle={pageTitle}
+        pageTitle={
+          pageTitle === 'Огляд'
+            ? t.overview
+            : pageTitle === 'Рахунки (Invoices)'
+              ? t.invoices
+              : pageTitle === 'Налаштування проєкту'
+                ? t.projectSettings
+                : pageTitle
+        }
         projectName={selectedProject?.name ?? null}
       >
         {!isLoaded || (loading && !hasProjects) ? (
@@ -75,15 +85,15 @@ export function DashboardShell({ children, pageTitle }: DashboardShellProps) {
         ) : !isUserAuthenticated ? (
           <div className="my-auto flex flex-col items-center justify-center p-6 sm:p-8 min-h-[60vh] text-center space-y-4">
             <h2 className="text-base font-semibold tracking-tight text-foreground">
-              Потрібно увійти в акаунт
+              {t.signInTitle}
             </h2>
             <p className="text-xs text-muted-foreground max-w-sm">
-              Увійдіть через Clerk, щоб керувати платіжними проєктами, інвойсами та вебхуками.
+              {t.signInDesc}
             </p>
             <div>
               <SignInButton mode="modal">
                 <Button size="sm">
-                  Увійти в акаунт через Clerk
+                  {t.signInBtn}
                 </Button>
               </SignInButton>
             </div>
@@ -95,15 +105,15 @@ export function DashboardShell({ children, pageTitle }: DashboardShellProps) {
             </div>
             <div className="max-w-md space-y-1">
               <h2 className="text-base font-semibold tracking-tight text-foreground">
-                У вас ще немає створених проєктів
+                {t.noProjectsTitle}
               </h2>
               <p className="text-xs text-muted-foreground">
-                Створіть свій перший мерчант-проєкт, щоб згенерувати X-Token та почати приймати тестові платежі.
+                {t.noProjectsDesc}
               </p>
             </div>
             <Button size="sm" onClick={() => setIsCreateOpen(true)} className="gap-2">
               <Plus className="h-4 w-4" />
-              Створити перший проєкт
+              {t.createProject}
             </Button>
           </div>
         ) : (

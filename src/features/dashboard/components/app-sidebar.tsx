@@ -3,18 +3,17 @@
 import * as React from 'react';
 import { usePathname } from 'next/navigation';
 import {
-  IconDashboard,
-  IconReceipt,
-  IconActivity,
-  IconSettings,
-  IconBook,
-  IconFileCode,
-  IconPlus,
-  IconCheck,
-  IconSelector,
-  IconCreditCard,
-  IconInnerShadowTop,
-} from '@tabler/icons-react';
+  Activity,
+  BookOpen,
+  Check,
+  ChevronsUpDown,
+  CreditCard,
+  FileCode,
+  LayoutDashboard,
+  Plus,
+  Receipt,
+  Settings,
+} from 'lucide-react';
 
 import { NavMain, type NavMainItem } from '@/features/dashboard/components/nav-main';
 import { NavSecondary, type SecondaryItem } from '@/features/dashboard/components/nav-secondary';
@@ -37,10 +36,12 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu';
 import { Skeleton } from '@/shared/components/ui/skeleton';
+import { usePreferences } from '@/shared/config/preferences';
 import { useDashboard } from './dashboard-context';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
+  const { t } = usePreferences();
   const {
     projects,
     selectedProjectId,
@@ -65,32 +66,32 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const navMain: NavMainItem[] = [
     {
-      title: 'Огляд',
+      title: t.overview,
       url: getNavHref('/'),
-      icon: IconDashboard,
+      icon: LayoutDashboard,
       isActive: pathname === '/',
       badge: null,
     },
     {
-      title: 'Рахунки (Invoices)',
+      title: t.invoices,
       url: getNavHref('/invoices'),
-      icon: IconReceipt,
+      icon: Receipt,
       isActive: pathname === '/invoices',
       badge: invoices.length > 0 ? invoices.length : null,
     },
     {
-      title: 'Webhooks Monitor',
+      title: t.webhooks,
       url: getNavHref('/webhooks'),
-      icon: IconActivity,
+      icon: Activity,
       isActive: pathname === '/webhooks',
       badge: webhookLogs.length > 0 ? webhookLogs.length : null,
     },
     ...(hasProjects && isUserAuthenticated
       ? [
           {
-            title: 'Налаштування проєкту',
+            title: t.projectSettings,
             url: getNavHref('/settings'),
-            icon: IconSettings,
+            icon: Settings,
             isActive: pathname === '/settings',
             badge: null,
             separated: true,
@@ -101,16 +102,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const navSecondary: SecondaryItem[] = [
     {
-      title: 'Документація API',
+      title: t.apiDocs,
       url: '/docs',
-      icon: IconBook,
+      icon: BookOpen,
       isActive: pathname.startsWith('/docs'),
       external: false,
     },
     {
-      title: 'OpenAPI JSON',
+      title: t.openapi,
       url: '/api/openapi.json',
-      icon: IconFileCode,
+      icon: FileCode,
       external: true,
     },
   ];
@@ -143,10 +144,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
               >
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <IconPlus className="size-4" />
+                  <Plus className="size-4" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">Створити проєкт</span>
+                  <span className="truncate font-semibold">{t.createProject}</span>
                   <span className="truncate text-xs text-muted-foreground">Paymock Platform</span>
                 </div>
               </SidebarMenuButton>
@@ -158,17 +159,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground cursor-pointer"
                   >
                     <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                      <IconInnerShadowTop className="size-5" />
+                      <CreditCard className="size-4" />
                     </div>
                     <div className="grid flex-1 text-left text-sm leading-tight">
                       <span className="truncate font-semibold text-foreground">
-                        {selectedProject?.name || 'Оберіть проєкт'}
+                        {selectedProject?.name || t.selectProject}
                       </span>
                       <span className="truncate text-[11px] text-muted-foreground font-mono">
                         {selectedProject ? `ID: ${selectedProject.id}` : 'Paymock Acquiring'}
                       </span>
                     </div>
-                    <IconSelector className="ml-auto size-4 opacity-70" />
+                    <ChevronsUpDown className="ml-auto size-4 opacity-70" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -178,7 +179,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   sideOffset={4}
                 >
                   <DropdownMenuLabel className="text-xs text-muted-foreground font-normal">
-                    Мерчант-проєкти
+                    {t.merchantProjects}
                   </DropdownMenuLabel>
                   {projects.map((project) => (
                     <DropdownMenuItem
@@ -187,11 +188,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       className="gap-2 p-2 cursor-pointer text-xs"
                     >
                       <div className="flex size-6 items-center justify-center rounded-sm border bg-background">
-                        <IconCreditCard className="size-3.5 shrink-0 text-primary" />
+                        <CreditCard className="size-3.5 shrink-0 text-primary" />
                       </div>
                       <span className="truncate font-medium flex-1">{project.name}</span>
                       {selectedProjectId === project.id && (
-                        <IconCheck className="size-3.5 text-primary ml-auto" />
+                        <Check className="size-3.5 text-primary ml-auto" />
                       )}
                     </DropdownMenuItem>
                   ))}
@@ -201,9 +202,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     className="gap-2 p-2 cursor-pointer text-xs font-medium text-primary"
                   >
                     <div className="flex size-6 items-center justify-center rounded-md border border-dashed bg-background">
-                      <IconPlus className="size-3.5" />
+                      <Plus className="size-3.5" />
                     </div>
-                    <span>Створити новий проєкт</span>
+                    <span>{t.createNewProject}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -217,9 +218,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavSecondary items={navSecondary} className="mt-auto" />
       </SidebarContent>
 
-      <SidebarFooter>
-        <NavUser user={userData} isAuthenticated={isUserAuthenticated} />
-      </SidebarFooter>
+      {isUserAuthenticated && (
+        <SidebarFooter>
+          <NavUser user={userData} isAuthenticated={isUserAuthenticated} />
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }

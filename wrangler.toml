@@ -1,5 +1,5 @@
 name = "paymock"
-account_id = "e468b6b0d602ac91b1c044b15a4c4fbe"
+account_id = "679abe970ddf51c9501e441061835f3a"
 main = ".open-next/worker.js"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
@@ -11,12 +11,12 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "paymock-db"
-database_id = "263234ee-228e-4b8c-81a9-57777ad70bbc"
+database_id = "45befb28-17ee-4c40-b4e3-85ed06a3fd3b"
 
 [observability]
 enabled = true
 head_sampling_rate = 1
 
 [vars]
-NEXT_PUBLIC_APP_URL = "https://paymock.ihornone.site"
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_live_Y2xlcmsucGF5bW9jay5paG9ybm9uZS5zaXRlJA"
+NEXT_PUBLIC_APP_URL = "https://paymock.ihor.click"
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_live_Y2xlcmsucGF5bW9jay5paG9yLmNsaWNrJA"

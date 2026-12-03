@@ -2,11 +2,8 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import {
-  IconFileCode,
-  IconExternalLink,
-  IconBook,
-} from '@tabler/icons-react';
+import { BookOpen, ExternalLink, FileCode } from 'lucide-react';
+import { SidebarPreferences } from '@/shared/components/sidebar-preferences';
 
 import type { DocArticle } from '@/features/docs/articles';
 import {
@@ -41,7 +38,7 @@ export function DocsSidebar({ slug, categories }: DocsSidebarProps) {
             >
               <Link href="/docs/overview" className="px-2 py-1.5">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <IconBook className="size-4" />
+                  <BookOpen className="size-4" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold tracking-tight text-foreground">
@@ -104,13 +101,14 @@ export function DocsSidebar({ slug, categories }: DocsSidebarProps) {
       </SidebarContent>
 
       <SidebarFooter>
+        <SidebarPreferences />
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="OpenAPI Specification">
               <a href="/api/openapi.json" target="_blank" rel="noreferrer">
-                <IconFileCode className="size-4 shrink-0" />
+                <FileCode className="size-4 shrink-0" />
                 <span>OpenAPI JSON</span>
-                <IconExternalLink className="ml-auto size-3 opacity-60" />
+                <ExternalLink className="ml-auto size-3 opacity-60" />
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
