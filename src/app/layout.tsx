@@ -10,6 +10,9 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Paymock — Панель керування',
   description: 'Acquiring Mock Service for Multi-Project Integration & Sandbox Testing',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export const viewport: Viewport = {
